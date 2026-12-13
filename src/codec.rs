@@ -2,7 +2,7 @@
 //! turns the crate's clause-3 encoder ([`crate::encode_chain`]) and
 //! the clause-4/clause-5 **fixed-point decoder** (the `fx` module
 //! tree: the §4.1 chain + the §4.2 cascade on the Word16/Word32
-//! operator grid) into registrable [`Decoder`] / [`Encoder`]
+//! operator grid) into registrable [`Decoder`](oxideav_core::Decoder) / [`Encoder`](oxideav_core::Encoder)
 //! implementations, plus the crate's `register` hook and the direct
 //! `make_decoder` / `make_encoder` factory endpoints (the workspace
 //! dual-API convention).
@@ -95,7 +95,7 @@ fn check_params(params: &CodecParameters) -> Result<()> {
 
 // ───────────────────────── decoder ─────────────────────────
 
-/// Registry [`Decoder`]: 10-octet G.729 frames in, S16 mono 8 kHz
+/// Registry [`Decoder`](oxideav_core::Decoder): 10-octet G.729 frames in, S16 mono 8 kHz
 /// PCM frames out (one [`AudioFrame`] per input packet, all of the
 /// packet's frames concatenated).
 pub struct G729Decoder {
@@ -202,7 +202,7 @@ impl oxideav_core::Decoder for G729Decoder {
 
 // ───────────────────────── encoder ─────────────────────────
 
-/// Registry [`Encoder`]: S16 mono 8 kHz PCM frames in, one 10-octet
+/// Registry [`Encoder`](oxideav_core::Encoder): S16 mono 8 kHz PCM frames in, one 10-octet
 /// packet per encoded 10 ms frame out. Runs the clause-3 chain on the
 /// clause-5 fixed-point grid ([`FrameEncoderFx`], round 455).
 pub struct G729Encoder {

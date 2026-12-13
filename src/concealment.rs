@@ -19,7 +19,7 @@
 //!    synthesis filter in an erased frame uses the LP parameters of the
 //!    last good frame." (The LP-parameter repeat itself is a decode-chain
 //!    concern; this module owns the *classification* and *excitation*
-//!    steps, exposing the repeat decision via [`Concealer::is_erased`].)
+//!    steps, exposing the repeat decision via `Concealer::is_erased`.)
 //! 2. **§4.4.2 attenuation of adaptive and fixed-codebook gains** —
 //!    eq (93) and eq (94) below.
 //! 3. **§4.4.3 attenuation of the gain-predictor memory** — eq (95).

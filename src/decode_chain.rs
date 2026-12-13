@@ -39,7 +39,7 @@
 //! * **§4.1.5 — gains.** "The received gain-codebook index gives the
 //!   adaptive-codebook gain ĝ_p and the fixed-codebook gain
 //!   correction factor [γ̂] … The estimated fixed-codebook gain g′_c
-//!   is found using equation (71). The fixed-codebook [gain] is
+//!   is found using equation (71). The fixed-codebook \[gain\] is
 //!   obtained from the product of the quantized gain correction
 //!   factor with this predicted gain [equation (74)]. The
 //!   adaptive-codebook gain is reconstructed using equation (73)."

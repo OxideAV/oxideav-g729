@@ -15,11 +15,11 @@
 //!
 //! Clause 4.2.3 (transcribed from the EPUB prose): "The filter `H_t(z)`
 //! compensates for the tilt in the short-term postfilter `H_f(z)` and is
-//! given by [eq (86)] where [`k1'`] is a tilt factor being the first
+//! given by [eq (86)] where `k1'` is a tilt factor being the first
 //! reflection coefficient calculated from `h_f(n)` with [eq (87)]. The
 //! gain term `g_t = 1 − |k1'|`… compensates for the decreasing effect of
 //! `g_f` in `H_f(z)`. … Two values for `γ_t` are used depending on the
-//! sign of [`k1'`]. If [`k1'`] is negative, `γ_t = 0.9`, and if [`k1'`]
+//! sign of `k1'`. If `k1'` is negative, `γ_t = 0.9`, and if `k1'`
 //! is positive, `γ_t = 0.2`."
 //!
 //! Equation (86) (raster `images/eq86.jpg`) is the first-order FIR

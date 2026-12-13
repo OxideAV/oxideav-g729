@@ -41,9 +41,9 @@
 //! ```
 //!
 //! — i.e. the numerator `Â(z/γ_n)` of the §4.2.2 short-term postfilter
-//! applied to the reconstructed speech (`γ_n` = [`GAMMA_N`], the
+//! applied to the reconstructed speech (`γ_n` = `GAMMA_N`, the
 //! short-term numerator weight, clause 4.2.2). This is exactly
-//! [`ShortTermPostfilter::weighted_num`] driven without the §4.2.2
+//! `ShortTermPostfilter::weighted_num` driven without the §4.2.2
 //! denominator / gain normalisation, and this module reuses that helper
 //! so the two stages share one definition of `γ_n^i·â_i`.
 //!

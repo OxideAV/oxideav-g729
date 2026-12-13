@@ -78,7 +78,7 @@
 //! It is the §4.2.2 stage only. The §4.2.1 long-term (harmonic)
 //! postfilter that precedes it (its residual-domain two-pass pitch
 //! search) is a separate follow-up round. The §4.2.3 tilt compensation
-//! that follows it consumes this stage's [`Self::impulse_response`]
+//! that follows it consumes this stage's [`ShortTermPostfilter::impulse_response`]
 //! (its first reflection coefficient `k1'`, eq (87)); see
 //! [`crate::tilt_compensation`]. Until §4.2.1 lands, the input to this
 //! stage is the raw §4.1.6 reconstructed speech `ŝ(n)` from

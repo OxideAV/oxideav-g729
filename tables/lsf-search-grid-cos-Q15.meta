@@ -1,5 +1,5 @@
 spec_name: lsf-search-grid-cos-Q15
-spec_role: §3.2.5 az_lsf() root-finding grid points grid[i] = cos(2π·i / (2·GRID_POINTS)), GRID_POINTS=60, Q15
+spec_role: §3.2.5 az_lsf() root-finding grid points `grid[i]` = cos(2π·i / (2·GRID_POINTS)), GRID_POINTS=60, Q15
 c_identifier: grid
 c_type: Word16
 raw_dims: [GRID_POINTS+1]

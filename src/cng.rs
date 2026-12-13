@@ -21,7 +21,7 @@
 //! Clause B.4.4 (transcribed from the EPUB prose + equation rasters): at
 //! the decoder the comfort noise is generated "by introducing a
 //! pseudo-white excitation signal of controlled level into interpolated
-//! LPC filters in the same manner [as] the decoder produces active
+//! LPC filters in the same manner \[as\] the decoder produces active
 //! speech". The pseudo-white excitation `ex(n)` is a mixture of a
 //! G.729-type excitation `ex1(n)` (small-gain adaptive + ACELP fixed) and
 //! a white Gaussian excitation `ex2(n)`.
