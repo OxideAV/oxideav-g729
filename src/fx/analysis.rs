@@ -339,8 +339,8 @@ mod tests {
         let fx = autocorr_fx(&[0i16; L_WINDOW], &FrontEndLatitude::default());
         let r0 = l_comp(fx.r[0].0, fx.r[0].1);
         assert!(r0 >= 1 << 30, "guarded r(0) must normalise, got {r0}");
-        for k in 1..N_LAGS {
-            assert_eq!(l_comp(fx.r[k].0, fx.r[k].1), 0);
+        for &(hi, lo) in &fx.r[1..N_LAGS] {
+            assert_eq!(l_comp(hi, lo), 0);
         }
     }
 

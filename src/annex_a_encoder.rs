@@ -156,9 +156,9 @@ impl TargetFilterA {
         gp: f32,
         gc: f32,
     ) {
-        for i in 0..M {
+        for (i, sample) in self.mem.iter_mut().enumerate() {
             let n = L_SUBFR - 1 - i;
-            self.mem[i] = x[n] - gp * y[n] - gc * z[n];
+            *sample = x[n] - gp * y[n] - gc * z[n];
         }
     }
 }
@@ -684,10 +684,10 @@ mod tests {
         let y: [f32; L_SUBFR] = std::array::from_fn(|n| 0.5 * n as f32);
         let z: [f32; L_SUBFR] = std::array::from_fn(|n| 0.25 * n as f32);
         tf.update(&x, &y, &z, 0.8, 2.0);
-        for i in 0..M {
+        for (i, &sample) in tf.mem.iter().enumerate() {
             let n = L_SUBFR - 1 - i;
             let expect = x[n] - 0.8 * y[n] - 2.0 * z[n];
-            assert!((tf.mem[i] - expect).abs() < 1e-6, "i={i}");
+            assert!((sample - expect).abs() < 1e-6, "i={i}");
         }
     }
 

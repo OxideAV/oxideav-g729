@@ -609,10 +609,10 @@ mod tests {
         let period = 40usize;
         // Pre-load the residual history with the same period so r̂(n−T)
         // is well-defined for the whole subframe.
-        for j in 0..HIST_LEN {
+        for (j, sample) in pf.r_hist.iter_mut().enumerate() {
             // history index j = lag (j+1); value at ŝ(n−(j+1)).
             let phase = (HIST_LEN - 1 - j) % period;
-            pf.r_hist[j] = (phase as f32 * core::f32::consts::TAU / period as f32).sin();
+            *sample = (phase as f32 * core::f32::consts::TAU / period as f32).sin();
         }
         // Residual for this subframe continues the same sine.
         let r: [f32; SUBFRAME_SIZE] = core::array::from_fn(|n| {
@@ -656,8 +656,8 @@ mod tests {
         // current subframe its exact continuation → R′(T)²/Σr̂² ≈ 1 > 0.5.
         let mut pf = LongTermPostfilter::new();
         let wave = |n: usize| (n as f32 * core::f32::consts::TAU / t as f32).sin() + 0.3;
-        for j in 0..HIST_LEN {
-            pf.r_hist[j] = wave((HIST_LEN - 1 - j) % t);
+        for (j, sample) in pf.r_hist.iter_mut().enumerate() {
+            *sample = wave((HIST_LEN - 1 - j) % t);
         }
         let r: [f32; SUBFRAME_SIZE] = core::array::from_fn(|n| wave((HIST_LEN + n) % t));
         assert!(
@@ -849,8 +849,8 @@ mod tests {
     #[test]
     fn frac_zero_interp_is_integer_fetch() {
         let mut pf = LongTermPostfilter::new();
-        for j in 0..HIST_LEN {
-            pf.r_hist[j] = ((j as f32) * 0.37).cos() * 100.0;
+        for (j, sample) in pf.r_hist.iter_mut().enumerate() {
+            *sample = ((j as f32) * 0.37).cos() * 100.0;
         }
         let r: [f32; SUBFRAME_SIZE] = core::array::from_fn(|n| ((n as f32) * 0.5).sin() * 100.0);
         for idx in 0..SUBFRAME_SIZE {
@@ -867,9 +867,9 @@ mod tests {
     fn half_sample_interp_is_near_midpoint() {
         let mut pf = LongTermPostfilter::new();
         // A smooth ramp in the history so the midpoint is well-defined.
-        for j in 0..HIST_LEN {
+        for (j, sample) in pf.r_hist.iter_mut().enumerate() {
             // r_hist[j] holds r̂(n−(j+1)); make it a smooth linear ramp.
-            pf.r_hist[j] = 1000.0 - (j as f32) * 3.0;
+            *sample = 1000.0 - (j as f32) * 3.0;
         }
         let r = [0.0f32; SUBFRAME_SIZE];
         // At idx = 0, integer delay T0 = 30 fetches r̂(−30) = r_hist[29];
@@ -900,11 +900,11 @@ mod tests {
         // residual_at / residual_interp draw the right samples.
         let f = 0.07f32;
         let mut pf = LongTermPostfilter::new();
-        for j in 0..HIST_LEN {
+        for (j, sample) in pf.r_hist.iter_mut().enumerate() {
             // r_hist[j] holds r̂(n−(j+1)); for output index 0 that is the
             // sample at continuous offset −(j+1).
             let n = -((j + 1) as f32);
-            pf.r_hist[j] = (core::f32::consts::TAU * f * n).sin();
+            *sample = (core::f32::consts::TAU * f * n).sin();
         }
         let r = [0.0f32; SUBFRAME_SIZE];
         let t0 = 20usize;

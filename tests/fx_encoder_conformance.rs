@@ -284,7 +284,7 @@ fn acelp_stage_isolation_diagnostic() {
             };
             let r = unpack_parameters(&rf).unwrap();
             let out = enc.encode_frame_locked(&frame, &r);
-            for sub in 0..2 {
+            for (sub, p) in enc.probe.iter().enumerate() {
                 total += 1;
                 let (oc, os, rc, rs) = if sub == 0 {
                     (out.params.c1, out.params.s1, r.c1, r.s1)
@@ -295,7 +295,6 @@ fn acelp_stage_isolation_diagnostic() {
                     continue;
                 }
                 miss += 1;
-                let p = &enc.probe[sub];
                 let xf: [f32; 40] = std::array::from_fn(|n| f32::from(p.x_prime[n]));
                 let hf: [f32; 40] = std::array::from_fn(|n| f32::from(p.h_pre[n]) / 4096.0);
                 let d = correlation_d(&xf, &hf);
@@ -304,13 +303,13 @@ fn acelp_stage_isolation_diagnostic() {
                     let pulses = decode_pulses(c, s).unwrap();
                     let mut num = 0.0f64;
                     let mut en = 0.0f64;
-                    for i in 0..4 {
-                        let mi = usize::from(pulses.pulses[i].position);
-                        let si = f64::from(pulses.pulses[i].sign);
+                    for pulse_i in &pulses.pulses {
+                        let mi = usize::from(pulse_i.position);
+                        let si = f64::from(pulse_i.sign);
                         num += si * f64::from(d[mi]);
-                        for j in 0..4 {
-                            let mj = usize::from(pulses.pulses[j].position);
-                            let sj = f64::from(pulses.pulses[j].sign);
+                        for pulse_j in &pulses.pulses {
+                            let mj = usize::from(pulse_j.position);
+                            let sj = f64::from(pulse_j.sign);
                             en += si * sj * f64::from(phi[mi][mj]);
                         }
                     }
